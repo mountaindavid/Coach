@@ -1,11 +1,8 @@
 from datetime import datetime
-
 from sqlalchemy import Column, DateTime, ForeignKey, Integer, String, Text
-from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import relationship
+from app.database import Base
 
-
-Base = declarative_base()
 
 class Problem(Base):
     __tablename__ = "problems"
@@ -17,7 +14,6 @@ class Problem(Base):
     explanations = relationship("Explanation", back_populates="problem")
 
     
-
 class Explanation(Base):
     __tablename__ = "explanations"
     id = Column(Integer, primary_key=True, autoincrement=True)

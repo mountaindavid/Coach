@@ -6,3 +6,5 @@ class Settings(BaseSettings):
     openai_model: str
     debug: bool = False
     database_url: str
+
+settings = Settings()
