@@ -1,0 +1,20 @@
+# --- Backend API ---
+fastapi          # web framework: API, routes, Swagger/OpenAPI
+uvicorn[standard] # ASGI server to run FastAPI
+
+# --- Validation & config ---
+pydantic         # request/response validation (schemas)
+pydantic-settings # load settings from .env (e.g. for config.py)
+
+# --- LLM ---
+openai           # OpenAI API client for GPT and explanations
+
+# --- DB & ORM ---
+sqlalchemy       # ORM for PostgreSQL (models, sessions)
+psycopg2-binary  # PostgreSQL driver for SQLAlchemy (sync; use asyncpg later for async)
+alembic          # DB schema migrations
+
+# --- Templates & utilities ---
+jinja2           # template engine for index.html and other HTML
+python-dotenv    # load .env into os.environ
+httpx            # HTTP client for async requests to external APIs when needed
