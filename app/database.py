@@ -1,21 +1,13 @@
 from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker, declarative_base
+from sqlalchemy.orm import sessionmaker, DeclarativeBase
 from app.config import settings
 
-engine = create_engine(
-    settings.database_url, 
-    pool_pre_ping=True, 
-    pool_size=10, 
-    max_overflow=20
-)
+engine = create_engine(settings.database_url, pool_pre_ping=True, pool_size=10, max_overflow=20)
 
-SessionLocal = sessionmaker(
-    bind=engine,
-    autocommit=False,
-    autoflush=False,
-)
+SessionLocal = sessionmaker(bind=engine, autocommit=False, autoflush=False,)
 
-Base = declarative_base()
+class Base(DeclarativeBase):
+    pass
 
 def get_db():
     db = SessionLocal()
@@ -25,7 +17,7 @@ def get_db():
         db.close()
 
 def init_db():
-    import app.models.solution  
+    import app.models.models 
     Base.metadata.create_all(bind=engine)   
 
 def close_db():

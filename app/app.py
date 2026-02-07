@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from contextlib import asynccontextmanager
 from app.database import init_db, close_db
-
+from app.api import problems
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -13,6 +13,8 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(lifespan=lifespan)
+
+app.include_router(problems.router, prefix="/api/v1/problems", tags=["problems"])
 
 @app.get("/")
 def read_root():
